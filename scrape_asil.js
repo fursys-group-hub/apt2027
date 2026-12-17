@@ -14,10 +14,12 @@ const GWANGJU_GU = ['동구','서구','남구','북구','광산구'];
 // asil이 주소를 비워서 주는 단지의 주소 보완
 const ADDR_FALLBACK = {
   '김제검산예다음':             '전북 김제시',
-  '전주인후동마루힐센트럴':     '전북 전주 덕진구 인후동',
   '성남금토A4 신혼희망타운':    '경기 성남시 수정구 금토동',
   '세종5-1양우내안애아스펜':    '세종',
 };
+
+// asil이 같은 단지를 이름만 다르게 두 번 주는 경우 제외할 쪽 (전주인후마루힐센트럴과 동일 단지)
+const DUPLICATES = new Set(['전주인후동마루힐센트럴']);
 
 // asil은 광주·전남을 "전남광주"로 합쳐서 주므로 광주 5개 구는 "광주", 나머지는 "전남"으로 되돌린다
 function normalizeAddr(rawAddr, name) {
@@ -79,7 +81,7 @@ async function fetchAllForYear(year) {
     };
   }).filter(r => {
     const key = `${r.name}|${r.movein}`;
-    if (!r.name || !r.movein || seen.has(key)) return false;
+    if (!r.name || !r.movein || DUPLICATES.has(r.name) || seen.has(key)) return false;
     seen.add(key);
     return true;
   }).sort((a, b) => a.movein.localeCompare(b.movein, 'ko'));

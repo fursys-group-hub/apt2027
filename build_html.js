@@ -173,8 +173,8 @@ const html = `<!DOCTYPE html>
     </select>
     <select id="filterCeil" onchange="filterTable()">
       <option value="">전체 천장고</option>
-      <option value="2.4m">천장고 2.4m</option>
-      <option value="2.3m">천장고 2.3m</option>
+      <option value="2.4m">천장고 2.4m 이상</option>
+      <option value="2.3m">천장고 2.3m대</option>
     </select>
     <input type="text" id="searchInput" placeholder="단지명 또는 위치 검색..." oninput="filterTable()">
   </div>
@@ -247,7 +247,7 @@ ${rows}
       const mv   = r.cells[2].textContent;
       const ch   = r.cells[4] ? r.cells[4].textContent.trim() : '';
       const chVal = parseFloat(ch);
-      const ceilMatch = !ceil || (ceil === '2.4m' ? chVal >= 2.4 : ch.includes(ceil));
+      const ceilMatch = !ceil || (ceil === '2.4m' ? chVal >= 2.4 : chVal < 2.4);
       const show = (!kw     || loc.toLowerCase().includes(kw) || nm.toLowerCase().includes(kw))
                 && (!year   || mv.startsWith(year))
                 && (!mon    || mv.endsWith(mon))

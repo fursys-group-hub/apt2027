@@ -31,7 +31,7 @@ function ceilingBadge(ceiling, source) {
   const color = is24 ? '#1a6b9e' : '#4a7c3f';
   const bg    = is24 ? '#dbeeff' : '#e8f5e2';
   const star  = { pdf: ' ★', news: '', guess: '(추정)' }[basis];
-  const title = basis === 'pdf' ? 'PDF 직접 확인' : source;
+  const title = source;
   return `<span class="ceiling-badge" style="background:${bg};color:${color};padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600;cursor:default;" title="${title}">${ceiling}${star}</span>`;
 }
 
